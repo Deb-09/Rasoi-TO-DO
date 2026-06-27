@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasoi To-Do | Cook Planner, Grocery List & Budget Tracker</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A premium meal planner, cooking to-do checklist, smart grocery compiler, and budget feasibility tracker tailored for working professionals and their home cooks in India.">
+  <meta name="keywords" content="meal planner, cooking to-do, grocery list, budget tracker, indian recipes, cook planner, rasoi, substitute planner">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-icon">🍛</span>
+          <span class="brand-text">Rasoi To-Do</span>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li class="nav-item active" data-view="dashboard">
+              <a href="#dashboard">
+                <span class="nav-item-icon">📊</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="planner">
+              <a href="#planner">
+                <span class="nav-item-icon">🗓️</span>
+                <span>Weekly Planner</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="groceries">
+              <a href="#groceries">
+                <span class="nav-item-icon">🛒</span>
+                <span>Grocery List</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="substitutions">
+              <a href="#substitutions">
+                <span class="nav-item-icon">🔄</span>
+                <span>Substitutions</span>
+              </a>
+            </li>
+            <li class="nav-item" data-view="budget">
+              <a href="#budget">
+                <span class="nav-item-icon">💸</span>
+                <span>Budget & Feasibility</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-text">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top header (Dynamic date & summary) -->
+      <header class="content-header">
+        <div class="welcome-section">
+          <h1 id="welcome-title">Namaste! 👋</h1>
+          <p id="current-date-str">Loading date...</p>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-badge">
+            <span>Planned Meals:</span>
+            <span class="stat-val" id="stat-planned-meals">0/21</span>
+          </div>
+          <div class="stat-badge">
+            <span>Est. Cost:</span>
+            <span class="stat-val" id="stat-total-cost">₹0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="dashboard-view" class="view-section active">
+        <div class="dash-layout">
+          
+          <div class="dash-main">
+            <!-- Today's Menu Slot -->
+            <div class="card today-menu-card">
+              <h2 class="card-title">🍲 Today's Cooking Menu</h2>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Here is what is scheduled for today. You can swap meals or quickly add details.</p>
+              
+              <div class="today-slots">
+                <div class="slot-box" id="slot-today-breakfast">
+                  <div>
+                    <div class="slot-label">Breakfast</div>
+                    <div class="slot-meal-name" id="today-breakfast-name">No meal selected</div>
+                  </div>
+                  <span class="slot-action" onclick="openMealSelector('today', 'breakfast')">⚙️ Change</span>
+                </div>
+                
+                <div class="slot-box" id="slot-today-lunch">
+                  <div>
+                    <div class="slot-label">Lunch</div>
+                    <div class="slot-meal-name" id="today-lunch-name">No meal selected</div>
+                  </div>
+                  <span class="slot-action" onclick="openMealSelector('today', 'lunch')">⚙️ Change</span>
+                </div>
+                
+                <div class="slot-box" id="slot-today-dinner">
+                  <div>
+                    <div class="slot-label">Dinner</div>
+                    <div class="slot-meal-name" id="today-dinner-name">No meal selected</div>
+                  </div>
+                  <span class="slot-action" onclick="openMealSelector('today', 'dinner')">⚙️ Change</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cook Instructions for Today -->
+            <div class="card">
+              <h2 class="card-title">📝 Today's Prep Checklist for Cook</h2>
+              <div class="cook-instructions-box" style="margin-top: 0.5rem; padding: 0; border: none; background: none;">
+                <ul class="cook-instructions-list" id="today-instructions-list">
+                  <li class="cook-instruction-item" style="border-left-color: var(--text-muted)">
+                    <span>No prep required. Add meals to see cook instructions.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar of Dashboard (Share with Cook) -->
+          <div class="dash-side">
+            <div class="card" style="height: 100%;">
+              <h2 class="card-title">📱 Send Menu to Cook</h2>
+              <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Send the selected menu and prep instructions to your cook via WhatsApp in one click.</p>
+              
+              <div class="share-cook-panel">
+                <div class="preview-box" id="whatsapp-message-preview">
+No meals planned for today yet.
+                </div>
+                
+                <div class="button-group" style="flex-direction: column;">
+                  <button class="btn btn-primary" id="copy-menu-btn">📋 Copy Message</button>
+                  <button class="btn btn-secondary" id="send-whatsapp-btn">💬 Send via WhatsApp</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 2: WEEKLY PLANNER -->
+      <section id="planner-view" class="view-section">
+        <h2 style="margin-bottom: 1.5rem;">📅 Weekly Meal Planning</h2>
+        
+        <!-- Day Selectors -->
+        <div class="planner-tabs" id="planner-day-tabs">
+          <div class="day-tab active" data-day="monday">Mon</div>
+          <div class="day-tab" data-day="tuesday">Tue</div>
+          <div class="day-tab" data-day="wednesday">Wed</div>
+          <div class="day-tab" data-day="thursday">Thu</div>
+          <div class="day-tab" data-day="friday">Fri</div>
+          <div class="day-tab" data-day="saturday">Sat</div>
+          <div class="day-tab" data-day="sunday">Sun</div>
+        </div>
+
+        <!-- Meal Grid for Active Day -->
+        <div class="day-planner-grid">
+          <!-- Breakfast Card -->
+          <div class="meal-slot-card" id="planner-breakfast-card">
+            <div class="meal-card-header">
+              <span class="meal-time-tag">Breakfast</span>
+              <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="openMealSelector(getSelectedDay(), 'breakfast')">Edit</button>
+            </div>
+            <div class="meal-card-title" id="p-breakfast-title">Empty Slot</div>
+            <div class="meal-card-meta" id="p-breakfast-meta"></div>
+            <div class="meal-ingredients-preview" id="p-breakfast-ingredients">No ingredients to display.</div>
+          </div>
+
+          <!-- Lunch Card -->
+          <div class="meal-slot-card" id="planner-lunch-card">
+            <div class="meal-card-header">
+              <span class="meal-time-tag">Lunch</span>
+              <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="openMealSelector(getSelectedDay(), 'lunch')">Edit</button>
+            </div>
+            <div class="meal-card-title" id="p-lunch-title">Empty Slot</div>
+            <div class="meal-card-meta" id="p-lunch-meta"></div>
+            <div class="meal-ingredients-preview" id="p-lunch-ingredients">No ingredients to display.</div>
+          </div>
+
+          <!-- Dinner Card -->
+          <div class="meal-slot-card" id="planner-dinner-card">
+            <div class="meal-card-header">
+              <span class="meal-time-tag">Dinner</span>
+              <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="openMealSelector(getSelectedDay(), 'dinner')">Edit</button>
+            </div>
+            <div class="meal-card-title" id="p-dinner-title">Empty Slot</div>
+            <div class="meal-card-meta" id="p-dinner-meta"></div>
+            <div class="meal-ingredients-preview" id="p-dinner-ingredients">No ingredients to display.</div>
+          </div>
+        </div>
+
+        <!-- Cook instructions for Active Day -->
+        <div class="cook-instructions-box">
+          <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">👨‍🍳 Prep Steps for the Cook (Active Day)</h3>
+          <ul class="cook-instructions-list" id="active-day-instructions-list">
+            <li class="cook-instruction-item" style="border-left-color: var(--text-muted)">
+              <span>No active prep needed for this day. Select meals to generate directions.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SMART GROCERY LIST -->
+      <section id="groceries-view" class="view-section">
+        <div class="groceries-layout">
+          
+          <!-- Category Cards Compilation -->
+          <div class="grocery-main">
+            <div class="content-header" style="margin-bottom: 1.5rem;">
+              <h2>🛒 Aggregated Grocery Checklist</h2>
+              <button class="btn btn-outline" id="clear-bought-btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Reset Checklist</button>
+            </div>
+            
+            <div class="grocery-categories" id="grocery-categories-container">
+              <!-- Dynamically rendered Category Cards e.g. Vegetables, Dairy, Staples, etc. -->
+              <p style="color: var(--text-secondary);">Your grocery list is empty. Add meals in the Weekly Planner to generate your grocery checklist.</p>
+            </div>
+          </div>
+
+          <!-- Cost and Budget Summary Widget -->
+          <div class="grocery-side">
+            <div class="card grocery-summary-card">
+              <h3 class="card-title">💰 Est. Shopping Summary</h3>
+              <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 1rem;">Calculated using local market rates in major Indian cities.</p>
+              
+              <div class="summary-row">
+                <span>Total Items:</span>
+                <span id="summary-total-items">0</span>
+              </div>
+              <div class="summary-row">
+                <span>Items checked off:</span>
+                <span id="summary-checked-items">0</span>
+              </div>
+              <div class="summary-row">
+                <span>Unchecked Est. Cost:</span>
+                <span id="summary-unchecked-cost">₹0</span>
+              </div>
+              
+              <div class="summary-row total">
+                <span>Total Est. Cost:</span>
+                <span id="summary-total-cost">₹0</span>
+              </div>
+
+              <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--border-color);">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <span class="form-label">Weekly Budget Target:</span>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <span style="font-weight: 700; color: var(--text-secondary);">₹</span>
+                    <input type="number" class="form-input" id="weekly-budget-input" value="1500" style="padding: 0.4rem; font-weight: 700;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 4: SUBSTITUTIONS DIRECTORY -->
+      <section id="substitutions-view" class="view-section">
+        <div class="content-header" style="margin-bottom: 1.5rem;">
+          <div>
+            <h2>🔄 Smart Indian Kitchen Substitutions</h2>
+            <p style="color: var(--text-secondary);">Find healthy, cost-effective, or seasonal swaps for standard recipe ingredients.</p>
+          </div>
+        </div>
+
+        <div class="sub-search-box">
+          <input type="text" class="recipe-search-input" id="sub-search-input" placeholder="🔍 Search ingredients (e.g. Tomato, Paneer, Cream)...">
+        </div>
+
+        <div class="sub-grid" id="substitutions-grid">
+          <!-- Dynamically populated cards of substitutions -->
+        </div>
+      </section>
+
+      <!-- VIEW 5: BUDGET & FEASIBILITY -->
+      <section id="budget-view" class="view-section">
+        <h2 style="margin-bottom: 1.5rem;">💸 India Region Budget Feasibility Dashboard</h2>
+        
+        <div class="dash-layout">
+          
+          <!-- Gauge Display -->
+          <div class="dash-main">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom: 0.5rem;">📊 Cost Feasibility Index</h3>
+              <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;">Compares your active weekly meal plan cost with your set target budget.</p>
+              
+              <div class="budget-gauge-container">
+                <svg class="budget-circle-svg">
+                  <circle class="budget-circle-bg" cx="80" cy="80" r="70"></circle>
+                  <circle class="budget-circle-fill" id="budget-ring" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="budget-val-display" id="budget-pct-text">0%</div>
+                <div class="budget-status-label status-good" id="budget-status-badge">Budget-friendly</div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center; color: var(--text-secondary);" id="budget-summary-verdict">
+                  Loading status...
+                </p>
+              </div>
+            </div>
+
+            <!-- Indian Local shopping hacks card -->
+            <div class="card">
+              <h3 class="card-title">💡 Smart Saving Tips for Indian Kitchens</h3>
+              <div style="margin-top: 1rem;">
+                <ul class="tips-list">
+                  <li class="tip-item">
+                    <span class="tip-item-icon">🥦</span>
+                    <div>
+                      <strong>Buy Veggies from Local Mandis:</strong>
+                      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Quick commerce apps (Blinkit, Zepto) mark up vegetable prices by 30-50% compared to local vendors or weekly vegetable mandis.</p>
+                    </div>
+                  </li>
+                  <li class="tip-item">
+                    <span class="tip-item-icon">🥫</span>
+                    <div>
+                      <strong>Purchase Staples in Bulk:</strong>
+                      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Dal, Atta, Rice, and spices are 15-20% cheaper when bought in 5kg/10kg packs. Store them properly in airtight Indian kitchen dabbas.</p>
+                    </div>
+                  </li>
+                  <li class="tip-item">
+                    <span class="tip-item-icon">🍅</span>
+                    <div>
+                      <strong>Adapt to Seasonality:</strong>
+                      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">During summer surges, swap tomatoes for curd or tamarind in curries. Choose seasonal veggies like Bhindi, Lauki, and Tinda over winter veg like Cauliflower.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Budget limit configuration inputs -->
+          <div class="dash-side">
+            <div class="card">
+              <h3 class="card-title">⚙️ Budget Configurations</h3>
+              <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem;">Adjust target rates for better feasibility matching.</p>
+              
+              <div class="form-group">
+                <label class="form-label" for="config-weekly-budget">Weekly Budget (₹):</label>
+                <input type="number" class="form-input" id="config-weekly-budget" value="1500">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="config-region">Region (Pricing Tier):</label>
+                <select class="form-input" id="config-region">
+                  <option value="tier1">Tier 1 Metro (Mumbai, Bangalore, Delhi)</option>
+                  <option value="tier2" selected>Tier 2 / Tier 3 City (Avg India)</option>
+                  <option value="local">Local Mandi Optimized (Lowest Price)</option>
+                </select>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.4rem;">Tier 1 pricing increases costs by ~15% due to high local delivery charges. Mandi mode lowers costs by ~20%.</p>
+              </div>
+
+              <div class="form-group" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <button class="btn btn-primary" style="width: 100%;" id="reset-planner-btn">🧹 Clear Entire Weekly Plan</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- MEAL SELECTOR MODAL -->
+  <div class="modal" id="meal-selector-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-slot-title">Select Meal for Monday - Breakfast</h3>
+        <button class="close-modal-btn" onclick="closeMealSelector()">&times;</button>
+      </div>
+      
+      <div class="recipe-selector-grid">
+        <input type="text" class="recipe-search-input" id="recipe-search-input" placeholder="🔍 Search preloaded Indian recipes...">
+        
+        <div class="recipe-list-items" id="recipe-modal-list">
+          <!-- Dynamically populated list of recipes -->
+        </div>
+      </div>
+
+      <!-- Add Custom Meal -->
+      <div class="custom-meal-section">
+        <h4 style="margin-bottom: 1rem;">Or Add Custom Meal</h4>
+        
+        <div class="form-group">
+          <label class="form-label" for="custom-meal-name">Meal Name:</label>
+          <input type="text" class="form-input" id="custom-meal-name" placeholder="e.g. Masala Dosa, Egg Bhurji">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="custom-meal-cost">Estimated Cost per Serving (₹):</label>
+          <input type="number" class="form-input" id="custom-meal-cost" placeholder="e.g. 40" value="40">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="custom-meal-ingredients">Ingredients (Comma separated, with optional approx amount):</label>
+          <input type="text" class="form-input" id="custom-meal-ingredients" placeholder="e.g. Eggs (2 pcs), Onion (1 pc), Butter (10 g)">
+          <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.3rem;">Format as: Ingredient Name (quantity unit), or just Ingredient Name. Used to compile groceries.</p>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" id="save-custom-meal-btn">Add Custom Meal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER FOR NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Core Javascript files -->
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
